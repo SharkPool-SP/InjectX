@@ -3,7 +3,7 @@
 > A lightweight, zero-dependency JavaScript script injector and linker designed to stitch source modules together using a simple `@InjectX` comment command.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2026.1.0.0-green.svg)](#)
+[![Version](https://img.shields.io/badge/version-2026.1.0.1-green.svg)](#)
 
 **InjectX** resolves dependencies and combines source code modules without requiring full AST or language-specific parsers. By using simple `@InjectX <moduleName>` directives, it enables modular development across raw text strings, external URLs, or user-uploaded `File` objects.
 
