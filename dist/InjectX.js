@@ -174,7 +174,8 @@ class InjectX {
         const compiledDep = recursiveCompile(depName);
         return compiledDep
           .split("\n")
-          .map((l, i) => indent + l)
+          /* Add indentation if the line is not blank */
+          .map((l, i) => l.trim() === "" ? "" : indent + l)
           .join("\n")
           .trimEnd(); // remove empty lines
       });

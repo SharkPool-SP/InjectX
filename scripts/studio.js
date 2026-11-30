@@ -1,4 +1,5 @@
-/* global ace, Events */
+/* global ace */
+import { Events } from "https://cdn.jsdelivr.net/gh/SharkPool-SP/js-utils/Events.js";
 import { InjectX } from "../dist/InjectX.js";
 import { setup as setupCode } from "./studio-code.js";
 import { setup as setupGitHub } from "./studio-github.js";
@@ -128,6 +129,8 @@ const editModuleName = function (moduleNode, newName) {
  * Removes all modules from the module list.
  */
 const removeAllModules = function () {
+  state.modules.clear();
+
   const children = Array.from(gui.moduleList.children);
   for (let i = children.length - 1; i > 0; i--) {
     children[i].remove();

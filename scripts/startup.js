@@ -1,4 +1,5 @@
-/* global Events */
+import { Events } from "https://cdn.jsdelivr.net/gh/SharkPool-SP/js-utils/Events.js";
+
 const themeButton = document.getElementById("theme-btn");
 
 const updateThemeIcon = function (mode) {

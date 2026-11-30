@@ -1,3 +1,4 @@
+import { Events } from "https://cdn.jsdelivr.net/gh/SharkPool-SP/js-utils/Events.js";
 import { alert } from "./modal.js";
 import {
   ioWrap,
@@ -11,7 +12,6 @@ import {
   createModulePullRequest,
 } from "./github-interact.js";
 
-/* global Events */
 const gui = {};
 const gitState = {
   repo: null,

@@ -1,7 +1,7 @@
+import { Events } from "https://cdn.jsdelivr.net/gh/SharkPool-SP/js-utils/Events.js";
 import { prompt } from "./modal.js";
 import { ioWrap } from "./utils.js";
 
-/* global Events */
 const gui = {};
 let state = {};
 
