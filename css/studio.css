@@ -148,6 +148,15 @@ body[data-mode="light"] .list-item .sub-img {
   border-radius: 8px;
 }
 
+/* Ace Modifications */
+.ace_editor .ace_tag {
+  color: #f34d4d !important;
+}
+.ace_editor .ace_inject_tag {
+  color: #c200ff !important;
+  font-weight: bold;
+}
+
 /* Mobile Support */
 @media screen and (max-width: 768px) {
   .workspace-container {

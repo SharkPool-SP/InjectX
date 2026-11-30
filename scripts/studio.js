@@ -245,9 +245,40 @@ const initStudio = async function () {
 
   setupEditor();
   setupBasicUI();
+  highlightInjectTags();
   if (isGitHubVersion) setupGitHub();
   else setupCode();
 };
+
+/**
+ * Sets up ace so that any @InjectX tag has a special color.
+ *
+ * @private
+ */
+const highlightInjectTags = function() {
+  const regex = "@InjectX\\b";
+  const token = "inject_tag";
+  const session = state.editor.session;
+
+  const patch = function() {
+    const mode = session.getMode();
+    const hr = mode.$highlightRules;
+    if (!hr || hr.$injectPatched) return;
+
+    const rules = hr.getRules();
+    for (const state in rules) {
+      rules[state].unshift({ token, regex });
+    }
+
+    hr.$injectPatched = true;
+    mode.$tokenizer = null;
+    session.bgTokenizer.setTokenizer(mode.getTokenizer());
+    session.bgTokenizer.start(0);
+  };
+
+  patch();
+  session.on("changeMode", patch);
+}
 
 /**
  * Handler for module list clicks (selections).
